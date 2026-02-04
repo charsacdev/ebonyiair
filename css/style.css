@@ -1,0 +1,567 @@
+/* Global Design System */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-blue: #004aad;
+    --secondary-green: #008a45;
+    --accent-blue: #00c6ff;
+    --accent-green: #00fb8c;
+    --dark-blue: #001d44;
+    --light-bg: #f8f9fa;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --border-radius: 16px;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --sidebar-width: 280px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #333;
+    background-color: var(--light-bg);
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* SHARED COMPONENTS */
+.btn {
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 74, 173, 0.3);
+}
+
+.card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition-smooth);
+    background: white;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* PUBLIC LANDING PAGE */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 0;
+    overflow: hidden;
+}
+
+.video-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    filter: brightness(0.6);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    text-align: left;
+}
+
+@media (min-width: 992px) {
+    .hero-content {
+        text-align: left;
+    }
+
+    .hero-content .row {
+        justify-content: flex-start !important;
+    }
+
+    .hero-content .col-lg-10 {
+        text-align: left;
+    }
+
+    .hero-buttons {
+        justify-content: flex-start !important;
+    }
+}
+
+/* Glass Nav */
+.glass-nav {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+    transition: var(--transition-smooth);
+    z-index: 1040;
+}
+
+.glass-nav.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.glass-nav .nav-link {
+    color: white;
+    font-weight: 500;
+    margin: 0 10px;
+}
+
+.glass-nav.scrolled .nav-link,
+.glass-nav.scrolled .navbar-brand {
+    color: var(--dark-blue);
+}
+
+/* Offcanvas Mobile Menu Styling */
+/* Offcanvas Menu (Enhanced) */
+.offcanvas {
+    background: #ffffff;
+    /* Pure white for cleanliness */
+    z-index: 10500 !important;
+    width: 320px;
+    /* Slightly wider */
+}
+
+.offcanvas-header {
+    padding: 25px;
+}
+
+.offcanvas-body {
+    padding: 0 25px 25px 25px;
+}
+
+/* Navigation Links */
+.offcanvas-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: var(--dark-blue) !important;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    margin-bottom: 5px;
+    border: 1px solid transparent;
+}
+
+.offcanvas-link:hover,
+.offcanvas-link.active {
+    background: rgba(0, 74, 173, 0.04);
+    color: var(--primary-blue) !important;
+    transform: translateX(5px);
+}
+
+.offcanvas-link.active {
+    background: rgba(0, 74, 173, 0.08);
+    border-color: rgba(0, 74, 173, 0.1);
+}
+
+/* Icon Boxes in Menu */
+.icon-box {
+    width: 36px;
+    height: 36px;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.offcanvas-link:hover .icon-box,
+.offcanvas-link.active .icon-box {
+    background: var(--primary-blue);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 74, 173, 0.2);
+}
+
+/* Small Social Buttons in Offcanvas Footer */
+.social-btn-small {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f8fafc;
+    color: var(--dark-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+}
+
+.social-btn-small:hover {
+    background: var(--primary-blue);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.letter-spacing-2 {
+    letter-spacing: 2px;
+}
+
+/* Route Cards (Shared) */
+.route-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: var(--card-shadow);
+    height: 100%;
+}
+
+.route-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.route-card-header {
+    background: linear-gradient(to bottom, #f8f9fa, #fff);
+    padding: 20px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.route-price-tag {
+    position: absolute;
+    top: 20px;
+    right: 0;
+    background: var(--primary-blue);
+    color: white;
+    padding: 8px 20px;
+    font-weight: 700;
+    border-radius: 20px 0 0 20px;
+    box-shadow: -4px 4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.btn-view-routes {
+    border: 2px solid var(--accent-green) !important;
+    color: white !important;
+    background: rgba(0, 138, 69, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+.btn-view-routes:hover {
+    background: var(--secondary-green) !important;
+    border-color: var(--secondary-green) !important;
+    color: white !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 138, 69, 0.3);
+}
+
+/* =========================================
+   ADMIN DASHBOARD SYSTEM
+   ========================================= */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #001d44;
+    color: white;
+    z-index: 1050;
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+    padding: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.nav-menu {
+    padding: 20px 10px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.nav-section {
+    padding: 0 15px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 700;
+}
+
+.nav-link-custom {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.nav-link-custom i {
+    width: 24px;
+    margin-right: 16px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.nav-link-custom:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    transform: translateX(5px);
+}
+
+.nav-link-custom.active {
+    background: var(--primary-blue);
+    color: white;
+    box-shadow: 0 8px 20px rgba(0, 74, 173, 0.4);
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 30px;
+    transition: var(--transition-smooth);
+    min-height: 100vh;
+}
+
+.sidebar-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+    display: none;
+    backdrop-filter: blur(4px);
+}
+
+.sidebar-backdrop.active {
+    display: block;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar {
+        left: -280px;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+/* Top Nav (Admin) - Responsive */
+.top-nav {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+@media (max-width: 768px) {
+    .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .top-nav .d-flex {
+        width: 100%;
+        justify-content: flex-start;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .top-nav h4 {
+        margin-top: 4px;
+        /* Slight visual adjustment */
+    }
+
+    /* Ensure buttons don't stretch */
+    .top-nav button,
+    .top-nav .btn {
+        width: auto !important;
+    }
+
+    .top-nav #sidebarToggle {
+        margin-right: 15px !important;
+    }
+}
+
+/* Forms & Tables */
+.form-control,
+.form-select {
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: none !important;
+    /* CRITICAL FIX: No Shadows */
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(0, 74, 173, 0.1) !important;
+}
+
+.table-nowrap {
+    white-space: nowrap !important;
+}
+
+/* Status Badges */
+.flight-status-open {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.flight-status-closed {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.flight-status-departed {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Modals */
+.modal-content.sleek-modal {
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Utilities */
+.rounded-20 {
+    border-radius: 20px;
+}
+
+.rounded-16 {
+    border-radius: 16px;
+}
+
+.rounded-12 {
+    border-radius: 12px;
+}
+
+.text-primary-blue {
+    color: var(--primary-blue) !important;
+}
+
+.text-secondary-green {
+    color: var(--secondary-green) !important;
+}
+
+/* Social Buttons */
+.social-btn {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    /* Subtle transparent white */
+    color: white;
+    /* Icon white initially */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.social-btn:hover {
+    transform: translateY(-5px);
+    background: white;
+    color: var(--primary-blue);
+    border-color: white;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.social-btn i {
+    font-size: 1.25rem;
+}
+
+/* Flight Icon */
+.flight-icon-box {
+    background-color: white !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.flight-icon-box i {
+    color: var(--primary-blue) !important;
+}
+
+.bg-gradient-aviation {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+}
+
+/* Select Flight Button Visibility */
+.btn-select-flight {
+    border: 2px solid var(--primary-blue) !important;
+    color: var(--primary-blue) !important;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-select-flight:hover {
+    background: var(--primary-blue) !important;
+    color: white !important;
+    box-shadow: 0 5px 15px rgba(0, 74, 173, 0.2);
+}

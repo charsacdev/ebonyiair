@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | EbonyiAir Control Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h4 class="mb-0 fw-bold"><i class="fas fa-plane-up me-2 text-accent-green"></i> EbonyiAir</h4>
+            <small class="text-white-50">Control Center • Super Admin</small>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item"><a href="dashboard.html" class="nav-link-custom"><i class="fas fa-chart-pie"></i>
+                    Dashboard</a></div>
+            <div class="nav-section">Operations</div>
+            <div class="nav-item"><a href="flights.html" class="nav-link-custom"><i class="fas fa-plane"></i> Flight
+                    Manager</a></div>
+            <div class="nav-item"><a href="routes.html" class="nav-link-custom"><i class="fas fa-map-location-dot"></i>
+                    Route Manager</a></div>
+            <div class="nav-item"><a href="bookings.html" class="nav-link-custom"><i class="fas fa-ticket"></i> Master
+                    Bookings</a></div>
+            <div class="nav-section">People & Users</div>
+            <div class="nav-item"><a href="agents.html" class="nav-link-custom"><i class="fas fa-users-gear"></i> Agent
+                    Manager</a></div>
+            <div class="nav-section">Finance & Reports</div>
+            <div class="nav-item"><a href="revenue.html" class="nav-link-custom"><i class="fas fa-coins"></i> Revenue
+                    Reports</a></div>
+            <div class="nav-item"><a href="logs.html" class="nav-link-custom"><i class="fas fa-history"></i> Audit
+                    Logs</a></div>
+            <div class="nav-section">System</div>
+            <div class="nav-item"><a href="notifications.html" class="nav-link-custom"><i class="fas fa-bullhorn"></i>
+                    Communications</a></div>
+            <div class="nav-item"><a href="profile.html" class="nav-link-custom active"><i
+                        class="fas fa-user-shield"></i> My Profile</a></div>
+        </div>
+        <div class="p-3 border-top border-white-5 footer-profile mt-auto">
+            <a href="login.html" class="nav-link-custom text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-nav">
+            <div class="d-flex align-items-center mb-3 mb-md-0">
+                <button class="btn btn-light d-lg-none me-3" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+                <h4 class="mb-0 fw-bold">Admin Profile</h4>
+            </div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card p-5 text-center h-100">
+                    <div class="mb-4">
+                        <img src="https://ui-avatars.com/api/?name=Super+Admin&background=004aad&color=fff&size=128"
+                            class="rounded-circle shadow-sm" width="120">
+                    </div>
+                    <h3 class="fw-bold">Super Administrator</h3>
+                    <p class="text-muted">admin@ebonyiair.gov.ng</p>
+                    <div class="d-flex justify-content-center gap-2 mt-3">
+                        <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">Privileged
+                            Access</span>
+                        <span class="badge bg-info-subtle text-info px-3 py-2 rounded-pill">2FA Enabled</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-8">
+                <div class="card p-4 h-100">
+                    <ul class="nav nav-tabs mb-4" id="profileTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="details-tab" data-bs-toggle="tab"
+                                data-bs-target="#details" type="button" role="tab">Personal Details</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="security-tab" data-bs-toggle="tab" data-bs-target="#security"
+                                type="button" role="tab">Security & Password</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="profileTabsContent">
+                        <!-- Personal Details Tab -->
+                        <div class="tab-pane fade show active" id="details" role="tabpanel">
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">First Name</label>
+                                        <input type="text" class="form-control" value="Ebonyi"
+                                            placeholder="Enter first name">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Last Name</label>
+                                        <input type="text" class="form-control" value="Air"
+                                            placeholder="Enter last name">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Email Address</label>
+                                        <input type="email" class="form-control" value="admin@ebonyiair.gov.ng"
+                                            readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Phone Number</label>
+                                        <input type="tel" class="form-control" placeholder="+234...">
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <button class="btn btn-primary">Save Profile Changes</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Security Tab -->
+                        <div class="tab-pane fade" id="security" role="tabpanel">
+                            <form>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">Current Password</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="currentPass">
+                                        <button class="btn btn-outline-secondary" type="button"
+                                            onclick="togglePass('currentPass', this)"><i
+                                                class="fas fa-eye"></i></button>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">New Password</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="newPass">
+                                        <button class="btn btn-outline-secondary" type="button"
+                                            onclick="togglePass('newPass', this)"><i class="fas fa-eye"></i></button>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label small fw-bold">Confirm New Password</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="confirmPass">
+                                        <button class="btn btn-outline-secondary" type="button"
+                                            onclick="togglePass('confirmPass', this)"><i
+                                                class="fas fa-eye"></i></button>
+                                    </div>
+                                </div>
+                                <div class="border-top pt-3">
+                                    <button class="btn btn-warning text-white">Update Password</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        const toggleBtn = document.getElementById('sidebarToggle');
+        toggleBtn.addEventListener('click', () => { sidebar.classList.toggle('active'); backdrop.classList.toggle('active'); });
+        backdrop.addEventListener('click', () => { sidebar.classList.remove('active'); backdrop.classList.remove('active'); });
+
+        function togglePass(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EbonyiAir | State Airline & Airport Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hero-img-container {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .flight-search-card {
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation (Glassmorphic & Offcanvas) -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <div class="bg-white p-2 rounded-circle me-2 animate-bounce shadow-sm">
+                    <i class="fas fa-plane-up text-primary-blue"></i>
+                </div>
+                <span class="fw-bold fs-4 text-dark">Ebonyi<span class="text-primary-blue">Air</span></span>
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler shadow-none border-0 d-lg-none" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasNavbar">
+                <i class="fas fa-bars-staggered fa-lg text-primary-blue"></i>
+            </button>
+
+            <!-- Desktop Menu (Visible only on Large Screens) -->
+            <div class="collapse navbar-collapse d-none d-lg-block">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#routes"><i class="fas fa-route me-1"></i> Routes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#status"><i class="fas fa-plane-arrival me-1"></i> Status</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-primary text-white rounded-pill px-4 shadow-lg hover-lift" href="#booking">
+                            <i class="fas fa-ticket me-2"></i> Book Now
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Offcanvas Menu (Premium & Enhanced) -->
+    <div class="offcanvas offcanvas-end border-0" tabindex="-1" id="offcanvasNavbar">
+        <div class="offcanvas-header pb-0">
+            <div class="d-flex align-items-center">
+                <div class="bg-primary-blue p-2 rounded-circle me-2 shadow-sm">
+                    <i class="fas fa-plane-up text-white"></i>
+                </div>
+                <span class="fw-bold fs-4 text-dark">Ebonyi<span class="text-primary-blue">Air</span></span>
+            </div>
+            <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
+            <!-- Main Navigation -->
+            <ul class="navbar-nav gap-3">
+                <li class="nav-item">
+                    <a class="nav-link offcanvas-link active" href="#">
+                        <div class="icon-box me-3"><i class="fas fa-home"></i></div>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link offcanvas-link" href="#routes">
+                        <div class="icon-box me-3"><i class="fas fa-route"></i></div>
+                        <span>Destinations</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link offcanvas-link" href="#status">
+                        <div class="icon-box me-3"><i class="fas fa-plane-arrival"></i></div>
+                        <span>Flight Status</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link offcanvas-link" href="#">
+                        <div class="icon-box me-3"><i class="fas fa-concierge-bell"></i></div>
+                        <span>Services</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="btn btn-primary w-100 py-3 rounded-12 shadow-md fw-bold d-flex align-items-center justify-content-center gap-2"
+                        href="#booking">
+                        <i class="fas fa-ticket"></i> Book a Flight
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Offcanvas Footer -->
+            <div class="mt-4 border-top pt-4">
+                <h6 class="text-muted text-uppercase small fw-bold mb-3 letter-spacing-2">Need Help?</h6>
+                <a href="tel:+2348000000000"
+                    class="d-flex align-items-center text-decoration-none mb-3 text-dark group-hover">
+                    <div class="bg-light p-2 rounded-circle me-3 text-primary-blue"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <span class="d-block fw-bold">Call Support</span>
+                        <small class="text-muted">+234 800 000 0000</small>
+                    </div>
+                </a>
+                <div class="d-flex gap-2">
+                    <a href="#" class="social-btn-small"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn-small"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-btn-small"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Typewriter & Video -->
+    <header class="hero-section">
+        <video autoplay muted loop playsinline class="video-bg">
+            <source src="asset/ebonyiair.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content text-start"> <!-- Changed to text-start -->
+            <div class="row">
+                <div class="col-lg-8"> <!-- Reduced width to 8 to keep it left but not full width -->
+                    <!-- Removed the background box wrapper for a cleaner, open look -->
+                    <div class="badge bg-white text-dark rounded-pill py-2 px-4 mb-4 shadow animate-fade-in-up">
+                        <i class="fas fa-crown text-warning me-2"></i> The Pride of the Salt of the Nation
+                    </div>
+                    <!-- Typewriter H1 -->
+                    <div class="mb-4" style="min-height: 80px;">
+                        <h1 class="display-2 fw-bold text-white mb-0" style="line-height: 1.2;">
+                            <span id="typewriter-text"></span><span class="cursor">&nbsp;</span>
+                        </h1>
+                    </div>
+                    <p class="lead text-white-50 mb-5 animate-fade-in-up w-75" style="animation-delay: 0.5s;">
+                        <!-- Added w-75 to constrain width -->
+                        Connecting you to the world with safety, comfort, and the vision of a greater Ebonyi.
+                    </p>
+
+                    <div class="d-flex flex-column flex-md-row gap-3 animate-fade-in-up hero-buttons"
+                        style="animation-delay: 0.7s;">
+                        <a href="#booking"
+                            class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg hover-lift">
+                            Book a Flight <i class="fas fa-arrow-right ms-2"></i> <!-- Added Arrow -->
+                        </a>
+                        <a href="#routes" class="btn btn-view-routes btn-lg rounded-pill px-5 py-3 fw-bold hover-lift">
+                            View Routes <i class="fas fa-map-marked-alt ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Flight Search Card -->
+    <div class="container mb-5" id="booking">
+        <div class="card border-0 rounded-20 shadow-lg p-4 p-md-5"
+            style="margin-top: -80px; position: relative; z-index: 10; background: rgba(255,255,255,0.95);">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 mb-2">
+                    <h5 class="fw-bold"><i class="fas fa-plane-departure text-primary-blue me-2"></i> Start Your Journey
+                    </h5>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted ps-2">FROM</label>
+                    <select class="form-select bg-light fw-bold text-dark">
+                        <option selected>Abakaliki (ABB)</option>
+                        <option>Lagos (LOS)</option>
+                        <option>Abuja (ABV)</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted ps-2">TO</label>
+                    <select class="form-select bg-light fw-bold text-dark">
+                        <option selected>Lagos (LOS)</option>
+                        <option>Abuja (ABV)</option>
+                        <option>Enugu (ENU)</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-bold text-muted ps-2">DATE</label>
+                    <input type="date" class="form-control bg-light fw-bold text-dark">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-bold text-muted ps-2">PASSENGERS</label>
+                    <input type="number" class="form-control bg-light fw-bold text-dark" value="1" min="1">
+                </div>
+                <div class="col-md-2">
+                    <button
+                        class="btn btn-primary w-100 py-3 rounded-12 fw-bold shadow-sm border border-2 border-primary-subtle"
+                        onclick="searchFlights()">
+                        Find Flights
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Routes -->
+    <section class="py-5 bg-light" id="routes">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-secondary-green fw-bold text-uppercase letter-spacing-2 small">Destinations</span>
+                <h2 class="fw-bold mt-2 display-5">Popular Routes from Ebonyi</h2>
+            </div>
+            <!-- Same Routes Cards as before (Optimized) -->
+            <div class="row g-4">
+                <!-- Route 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="route-card h-100">
+                        <div class="route-price-tag">₦55,000</div>
+                        <div class="route-card-header text-center pt-5 pb-3">
+                            <div class="d-flex justify-content-center align-items-center gap-4 mb-3">
+                                <div class="text-start">
+                                    <h3 class="fw-bold mb-0">ABB</h3>
+                                    <small class="text-muted">Abakaliki</small>
+                                </div>
+                                <i class="fas fa-plane text-secondary-green fa-lg"></i>
+                                <div class="text-end">
+                                    <h3 class="fw-bold mb-0">LOS</h3>
+                                    <small class="text-muted">Lagos</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-12 mb-4">
+                                <span class="fw-bold text-dark">09:30 AM</span>
+                                <span class="badge bg-success-subtle text-success">12 Available</span>
+                            </div>
+                            <button class="btn btn-select-flight w-100 rounded-pill py-2 fw-bold"
+                                onclick="openBookingModal('Abakaliki', 'Lagos', '55,000')">Select Flight</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Route 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="route-card h-100">
+                        <div class="route-price-tag" style="background:#e65100;">₦62,000</div>
+                        <div class="route-card-header text-center pt-5 pb-3">
+                            <div class="d-flex justify-content-center align-items-center gap-4 mb-3">
+                                <div class="text-start">
+                                    <h3 class="fw-bold mb-0">ABB</h3>
+                                    <small class="text-muted">Abakaliki</small>
+                                </div>
+                                <i class="fas fa-plane text-warning fa-lg"></i>
+                                <div class="text-end">
+                                    <h3 class="fw-bold mb-0">ABV</h3>
+                                    <small class="text-muted">Abuja</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-12 mb-4">
+                                <span class="fw-bold text-dark">11:00 AM</span>
+                                <span class="badge bg-warning-subtle text-warning">4 Left</span>
+                            </div>
+                            <button class="btn btn-select-flight w-100 rounded-pill py-2 fw-bold"
+                                onclick="openBookingModal('Abakaliki', 'Abuja', '62,000')">Select Flight</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Route 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="route-card h-100 grayscale">
+                        <div class="route-price-tag bg-secondary">Sold Out</div>
+                        <div class="route-card-header text-center pt-5 pb-3">
+                            <div class="d-flex justify-content-center align-items-center gap-4 mb-3">
+                                <div class="text-start">
+                                    <h3 class="fw-bold mb-0">LOS</h3>
+                                    <small class="text-muted">Lagos</small>
+                                </div>
+                                <i class="fas fa-plane text-muted fa-lg"></i>
+                                <div class="text-end">
+                                    <h3 class="fw-bold mb-0">ABB</h3>
+                                    <small class="text-muted">Abakaliki</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-12 mb-4">
+                                <span class="fw-bold text-dark">02:00 PM</span>
+                                <span class="badge bg-danger-subtle text-danger">Full</span>
+                            </div>
+                            <button class="btn btn-secondary w-100 rounded-pill py-2 fw-bold" disabled>Sold Out</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Governor & Vision (Mobile Optimized) -->
+    <section class="py-5 bg-white overflow-hidden">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="position-relative">
+                        <div class="bg-gradient-aviation rounded-20 position-absolute w-100 h-100"
+                            style="top: 20px; left: -20px; z-index: 0; opacity: 0.1;"></div>
+                        <!-- Actual Governor Image -->
+                        <img src="asset/nwifuru.webp" alt="Governor Francis Nwifuru"
+                            class="img-fluid rounded-20 shadow-lg position-relative w-100"
+                            style="z-index: 1; height: 500px; object-fit: cover; object-position: top;">
+                        <div class="position-absolute bottom-0 start-0 m-4 p-3 bg-white rounded-12 shadow-sm"
+                            style="z-index: 2;">
+                            <h5 class="fw-bold mb-0 text-primary-blue">H.E. Francis Nwifuru</h5>
+                            <small class="text-muted">Executive Governor of Ebonyi State</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <span class="badge bg-primary-subtle text-primary-blue mb-3 px-3 py-2 rounded-pill fw-bold">THE
+                        PEOPLES CHARTER OF NEEDS</span>
+                    <h2 class="display-5 fw-bold mb-4">A Vision of Connectivity & Progress</h2>
+                    <p class="lead text-muted mb-4">
+                        "EbonyiAir is more than just an airline; it is a gateway to economic prosperity, tourism, and
+                        global recognition for our great state. We are bringing the world to Ebonyi."
+                    </p>
+
+                    <!-- Mobile Stack Fix -->
+                    <div class="row g-4 mt-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-success text-white p-3 rounded-circle shrink-0">
+                                    <i class="fas fa-check fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Safety First</h5>
+                                    <p class="text-muted small mb-0">Complying with international aviation standards.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-primary text-white p-3 rounded-circle shrink-0">
+                                    <i class="fas fa-globe fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Global Reach</h5>
+                                    <p class="text-muted small mb-0">Expanding opportunities for trade and travel.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery with Images -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Experience World-Class Facilities</h2>
+                <p class="text-muted">Chuba Okadigbo International Airport</p>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <div class="position-relative overflow-hidden rounded-20 h-100 hover-lift shadow-sm">
+                        <img src="asset/airport.jpg" class="w-100 h-100 object-fit-cover" style="min-height: 400px;">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4 bg-gradient-to-t-black">
+                            <h5 class="text-white fw-bold mb-0">International Terminal</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex flex-column gap-3 h-100">
+                        <div class="position-relative overflow-hidden rounded-20 h-50 hover-lift shadow-sm">
+                            <img src="asset/airport2.jpg" class="w-100 h-100 object-fit-cover">
+                            <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-to-t-black">
+                                <h6 class="text-white fw-bold mb-0">VIP Lounge</h6>
+                            </div>
+                        </div>
+                        <div class="position-relative overflow-hidden rounded-20 h-50 hover-lift shadow-sm">
+                            <img src="asset/airport3.jpeg" class="w-100 h-100 object-fit-cover">
+                            <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-to-t-black">
+                                <h6 class="text-white fw-bold mb-0">Night Operations</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Pure Black) -->
+    <footer class="bg-black text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-5 mb-5 border-bottom border-light border-opacity-10 pb-5">
+                <div class="col-lg-4">
+                    <h3 class="fw-bold mb-3 d-flex align-items-center">
+                        <i class="fas fa-plane-up text-primary-blue me-2"></i> Ebonyi<span
+                            class="text-secondary-green">Air</span>
+                    </h3>
+                    <p class="text-white-50 mb-4">The state's official airline committed to delivering safe, reliable,
+                        and affordable air travel to all.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="social-btn bg-white text-primary-blue"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn bg-white text-primary-blue"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-btn bg-white text-primary-blue"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn bg-white text-primary-blue"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="text-white fw-bold mb-4">Flights</h6>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50 hover-white">Book
+                                Flight</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50 hover-white">Flight
+                                Status</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50 hover-white">Check-in</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="text-white fw-bold mb-4">About Us</h6>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50 hover-white">Our
+                                Story</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50 hover-white">Govt
+                                Vision</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50 hover-white">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="text-white fw-bold mb-4">Official Partners</h6>
+                    <div class="d-flex align-items-center gap-3 bg-white bg-opacity-10 p-3 rounded-12">
+                        <div class="bg-white p-2 rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px; overflow: hidden;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Coat_of_arms_of_Nigeria.svg/1200px-Coat_of_arms_of_Nigeria.svg.png"
+                                alt="Coat of Arms" class="img-fluid" style="object-fit: contain;">
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Ebonyi State Govt</h6>
+                            <small class="text-white-50">Official State Carrier</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-white-50 small">
+                © 2026 Ebonyi State Airways. All rights reserved. Powered by the Ebonyi State Ministry of Aviation.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content sleek-modal">
+                <div class="modal-header px-4 pt-4">
+                    <div>
+                        <h4 class="modal-title fw-bold">Passenger Details</h4>
+                        <p class="text-muted small mb-0">Step 1 of 3: Enter your information</p>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div
+                        class="alert bg-primary-subtle border-0 mb-4 p-3 rounded-12 text-primary-blue d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-plane me-2"></i>
+                            <span class="fw-bold" id="selectedRouteDisplay">Abakaliki to Lagos</span>
+                        </div>
+                        <span class="badge bg-white text-primary-blue shadow-sm" id="displayPrice">₦55,000</span>
+                    </div>
+
+                    <form id="bookingForm" onsubmit="event.preventDefault(); showPaymentModal();">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted ps-2">FIRST NAME</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted ps-2">LAST NAME</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted ps-2">EMAIL ADDRESS</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted ps-2">PHONE NUMBER</label>
+                                <input type="tel" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-top d-flex justify-content-end">
+                            <button type="submit"
+                                class="btn btn-primary rounded-pill px-5 py-3 shadow hover-lift fw-bold">
+                                Proceed to Payment <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content sleek-modal">
+                <div class="modal-body p-5 text-center">
+                    <div class="bg-primary-subtle p-3 rounded-circle d-inline-block mb-4 text-primary-blue">
+                        <i class="fas fa-credit-card fa-3x"></i>
+                    </div>
+                    <h3 class="fw-bold mb-2">Confirm & Pay</h3>
+                    <p class="text-muted mb-4">You are about to book this flight. Please confirm details.</p>
+
+                    <div class="bg-light p-4 rounded-20 mb-4 text-start">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Total Amount</span>
+                            <span class="fw-bold fs-5 text-dark" id="payAmount">₦55,000</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success w-100 py-3 rounded-pill fw-bold shadow-lg hover-lift mb-3"
+                        onclick="submitBookingFinal()">
+                        <i class="fas fa-lock me-2"></i> Secure Book Now
+                    </button>
+                    <button class="btn btn-link text-muted" data-bs-dismiss="modal">Cancel Transaction</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal fade" id="confirmationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content sleek-modal overflow-hidden">
+                <div class="modal-body p-0 text-center">
+                    <div class="bg-gradient-aviation p-5 text-white">
+                        <div class="mb-3 animate-bounce">
+                            <i class="fas fa-check-circle fa-5x"></i>
+                        </div>
+                        <h3>Booking Successful!</h3>
+                        <p class="mb-0">Your seat has been reserved.</p>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-muted mb-2 text-uppercase small letter-spacing-2">Booking Reference</p>
+                        <div class="bg-light p-4 rounded-20 mb-4 border border-dashed">
+                            <h1 class="mb-0 fw-bold text-primary-blue" id="generatedCode" style="letter-spacing: 5px;">
+                                EB-X82J9</h1>
+                        </div>
+                        <button class="btn btn-outline-primary w-100 py-3 rounded-pill fw-bold"
+                            data-bs-dismiss="modal">Close & Return Home</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // --- Typewriter Effect ---
+        const textElement = document.getElementById('typewriter-text');
+        const phrases = ["The Salt of the Nation", "World-Class Aviation", "Ebonyi State Airways"];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 100;
+
+        function typeWriter() {
+            const currentPhrase = phrases[phraseIndex];
+
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 50; // Faster deleting
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 100; // Normal typing
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000; // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500; // Pause before new phrase
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+
+        // Start Typewriter
+        document.addEventListener('DOMContentLoaded', typeWriter);
+
+
+        // --- Glass Nav Scroll Effect ---
+        window.addEventListener('scroll', function () {
+            const nav = document.querySelector('.glass-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+
+        // --- Flight Search Logic ---
+        function searchFlights() {
+            Swal.fire({
+                title: 'Searching Flights...',
+                text: 'Finding the best fares for you...',
+                icon: 'info',
+                timer: 1500,
+                timerProgressBar: true,
+                showConfirmButton: false,
+                didOpen: () => { Swal.showLoading() },
+                willClose: () => {
+                    document.getElementById('routes').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+
+        function openBookingModal(from, to, price) {
+            document.getElementById('selectedRouteDisplay').innerText = `${from} to ${to}`;
+            document.getElementById('displayPrice').innerText = `₦${price}`;
+            document.getElementById('payAmount').innerText = `₦${price}`;
+            const modal = new bootstrap.Modal(document.getElementById('bookingModal'));
+            modal.show();
+        }
+
+        function showPaymentModal() {
+            bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();
+            const payModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+            payModal.show();
+        }
+
+        function submitBookingFinal() {
+            bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
+            Swal.fire({
+                title: 'Processing Payment',
+                text: 'Connecting to Gateway...',
+                timer: 2000,
+                didOpen: () => { Swal.showLoading() }
+            }).then(() => {
+                const code = 'EB-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+                document.getElementById('generatedCode').innerText = code;
+                const confModal = new bootstrap.Modal(document.getElementById('confirmationModal'));
+                confModal.show();
+            });
+        }
+    </script>
+</body>

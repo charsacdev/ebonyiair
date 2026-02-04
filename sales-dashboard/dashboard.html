@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Agent Dashboard | EbonyiAir</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        :root {
+            --sidebar-width: 260px;
+        }
+
+        body {
+            background-color: #f4f7fa;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--dark-blue);
+            color: white;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            overflow-y: auto;
+        }
+
+        /* Offcanvas Sidebar Override for Mobile */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 1045;
+                /* Above backdrop */
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+        }
+
+        .sidebar-header {
+            padding: 30px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            padding: 5px 20px;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+        }
+
+        .nav-link-custom i {
+            width: 20px;
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-link-custom.active {
+            background: var(--primary-blue);
+            box-shadow: 0 4px 15px rgba(0, 74, 173, 0.3);
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            transition: var(--transition-smooth);
+            min-height: 100vh;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        .top-nav {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-card {
+            border: none;
+            padding: 25px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .bg-primary-soft {
+            background-color: rgba(0, 74, 173, 0.1);
+            color: var(--primary-blue);
+        }
+
+        .bg-success-soft {
+            background-color: rgba(0, 138, 69, 0.1);
+            color: var(--secondary-green);
+        }
+
+        .bg-warning-soft {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+        }
+
+        .bg-info-soft {
+            background-color: rgba(13, 202, 240, 0.1);
+            color: #0dcaf0;
+        }
+
+        /* Offcanvas Backdrop */
+        .sidebar-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1040;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .sidebar-backdrop.show {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="mb-0 fw-bold"><i class="fas fa-plane-up me-2"></i> EbonyiAir</h4>
+                <small class="text-white-50">Sales Agent Portal</small>
+            </div>
+            <button class="btn btn-link text-white d-lg-none" id="closeSidebar">
+                <i class="fas fa-times fa-lg"></i>
+            </button>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item">
+                <a href="dashboard.html" class="nav-link-custom active">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="verify-booking.html" class="nav-link-custom">
+                    <i class="fas fa-qrcode"></i> Verify & Check-In
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="passenger-list.html" class="nav-link-custom">
+                    <i class="fas fa-users"></i> Passenger List
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="profile.html" class="nav-link-custom">
+                    <i class="fas fa-user-circle"></i> My Profile
+                </a>
+            </div>
+            <div class="nav-item mt-4">
+                <label class="px-20 small text-white-50 text-uppercase fw-bold mb-2 d-block"
+                    style="padding: 0 20px;">Support</label>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link-custom">
+                    <i class="fas fa-headset"></i> IT Helpdesk
+                </a>
+            </div>
+            <div class="nav-item mt-auto">
+                <a href="login.html" class="nav-link-custom text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Nav -->
+        <div class="top-nav">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-light d-lg-none me-3" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h5 class="mb-0 fw-bold">Welcome back, Agent Sarah!</h5>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="me-3 text-end d-none d-md-block">
+                    <div class="fw-bold">Abakaliki Int'l Airport</div>
+                    <small class="text-muted">Terminal 1 • Desk 04</small>
+                </div>
+                <!-- Profile Image links to Profile Page -->
+                <a href="profile.html">
+                    <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=004aad&color=fff"
+                        class="rounded-circle" width="45" alt="Agent">
+                </a>
+            </div>
+        </div>
+
+        <!-- Dashboard Widgets -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="stat-icon bg-primary-soft">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1">08</h3>
+                    <p class="text-muted mb-0 small">Today's Flights</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="stat-icon bg-success-soft">
+                        <i class="fas fa-chair"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1">412</h3>
+                    <p class="text-muted mb-0 small">Booked Seats</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="stat-icon bg-info-soft">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1">186</h3>
+                    <p class="text-muted mb-0 small">Checked In</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="stat-icon bg-warning-soft">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1">24</h3>
+                    <p class="text-muted mb-0 small">Pending IDs</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flights Today -->
+        <div class="card border-0 mb-4">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">Active Flights Today</h5>
+                <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle table-nowrap">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="border-0">Flight No</th>
+                                <th class="border-0">Route</th>
+                                <th class="border-0">Departure</th>
+                                <th class="border-0">Status</th>
+                                <th class="border-0">Check-In</th>
+                                <th class="border-0">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fw-bold">EA-102</span></td>
+                                <td>Abakaliki (ABB) ✈ Lagos (LOS)</td>
+                                <td>10:30 AM</td>
+                                <td><span class="badge rounded-pill bg-success-subtle text-success px-3">Boarding</span>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 6px; width: 100px;">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 85%">
+                                        </div>
+                                    </div>
+                                    <small class="text-muted">42/50 Checked In</small>
+                                </td>
+                                <td>
+                                    <a href="passenger-list.html?flight=EA102" class="btn btn-sm btn-light">Manage</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="fw-bold">EA-205</span></td>
+                                <td>Abakaliki (ABB) ✈ Abuja (ABV)</td>
+                                <td>01:45 PM</td>
+                                <td><span class="badge rounded-pill bg-primary-subtle text-primary px-3">On Time</span>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 6px; width: 100px;">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 40%">
+                                        </div>
+                                    </div>
+                                    <small class="text-muted">32/80 Checked In</small>
+                                </td>
+                                <td>
+                                    <a href="passenger-list.html?flight=EA205" class="btn btn-sm btn-light">Manage</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="fw-bold">EA-310</span></td>
+                                <td>Abakaliki (ABB) ✈ Port Harcourt (PHC)</td>
+                                <td>04:00 PM</td>
+                                <td><span class="badge rounded-pill bg-warning-subtle text-warning px-3">Delayed</span>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 6px; width: 100px;">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 10%">
+                                        </div>
+                                    </div>
+                                    <small class="text-muted">5/45 Checked In</small>
+                                </td>
+                                <td>
+                                    <a href="passenger-list.html?flight=EA310" class="btn btn-sm btn-light">Manage</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Verification Box -->
+        <div class="row">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="card border-0 bg-gradient-aviation text-white p-4 h-100">
+                    <h4 class="fw-bold mb-3">Quick Check-In</h4>
+                    <p class="text-white-50 mb-4">Enter booking reference or scan QR code to quickly process a
+                        passenger.</p>
+                    <form action="verify-booking.html" class="d-flex gap-2">
+                        <input type="text" class="form-control border-0 py-3" placeholder="Enter Ref (e.g. EB-8821)">
+                        <button type="submit" class="btn btn-success px-4">Verify</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card border-0 p-4 h-100 shadow-sm">
+                    <h5 class="fw-bold mb-3">Agent Reminders</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3 d-flex">
+                            <i class="fas fa-info-circle text-primary me-3 mt-1"></i>
+                            <div>
+                                <div class="fw-bold small">ID Verification Policy</div>
+                                <p class="mb-0 small text-muted">Ensure all international passengers have a valid NIN or
+                                    Passport.</p>
+                            </div>
+                        </li>
+                        <li class="d-flex">
+                            <i class="fas fa-exclamation-triangle text-warning me-3 mt-1"></i>
+                            <div>
+                                <div class="fw-bold small">System Update</div>
+                                <p class="mb-0 small text-muted">Portal will undergo maintenance today at 11:00 PM.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Custom Offcanvas Sidebar Logic
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+
+        function openSidebar() {
+            sidebar.classList.add('show');
+            backdrop.classList.add('show');
+        }
+
+        function wCloseSidebar() {
+            sidebar.classList.remove('show');
+            backdrop.classList.remove('show');
+        }
+
+        sidebarToggle.addEventListener('click', openSidebar);
+        closeSidebar.addEventListener('click', wCloseSidebar);
+        backdrop.addEventListener('click', wCloseSidebar);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | EbonyiAir</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        :root {
+            --sidebar-width: 260px;
+        }
+
+        body {
+            background-color: #f4f7fa;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--dark-blue);
+            color: white;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            overflow-y: auto;
+        }
+
+        /* Offcanvas Sidebar Override for Mobile */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 1045;
+                /* Above backdrop */
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+        }
+
+        .sidebar-header {
+            padding: 30px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            padding: 5px 20px;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+        }
+
+        .nav-link-custom i {
+            width: 20px;
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-link-custom.active {
+            background: var(--primary-blue);
+            box-shadow: 0 4px 15px rgba(0, 74, 173, 0.3);
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            transition: var(--transition-smooth);
+            min-height: 100vh;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        /* Offcanvas Backdrop */
+        .sidebar-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1040;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .sidebar-backdrop.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            border: none;
+            height: 100%;
+        }
+
+        .profile-header-bg {
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            border-radius: 16px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            position: absolute;
+            bottom: -50px;
+            left: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .password-toggle {
+            cursor: pointer;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="mb-0 fw-bold"><i class="fas fa-plane-up me-2"></i> EbonyiAir</h4>
+                <small class="text-white-50">Sales Agent Portal</small>
+            </div>
+            <button class="btn btn-link text-white d-lg-none" id="closeSidebar">
+                <i class="fas fa-times fa-lg"></i>
+            </button>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item">
+                <a href="dashboard.html" class="nav-link-custom">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="verify-booking.html" class="nav-link-custom">
+                    <i class="fas fa-qrcode"></i> Verify & Check-In
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="passenger-list.html" class="nav-link-custom">
+                    <i class="fas fa-users"></i> Passenger List
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="profile.html" class="nav-link-custom active">
+                    <i class="fas fa-user-circle"></i> My Profile
+                </a>
+            </div>
+            <div class="nav-item mt-4">
+                <label class="px-20 small text-white-50 text-uppercase fw-bold mb-2 d-block"
+                    style="padding: 0 20px;">Support</label>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link-custom">
+                    <i class="fas fa-headset"></i> IT Helpdesk
+                </a>
+            </div>
+            <div class="nav-item mt-auto">
+                <a href="login.html" class="nav-link-custom text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Nav -->
+        <div class="d-flex align-items-center justify-content-between bg-white p-3 rounded-16 shadow-sm mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-light me-3 d-lg-none" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h5 class="mb-0 fw-bold">My Profile</h5>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="me-3 text-end d-none d-md-block">
+                    <div class="fw-bold">Abakaliki Int'l Airport</div>
+                    <small class="text-muted">Terminal 1 • Desk 04</small>
+                </div>
+                <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=004aad&color=fff"
+                    class="rounded-circle" width="45" alt="Agent">
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Profile Details -->
+            <div class="col-lg-7">
+                <div class="profile-card">
+                    <div class="profile-header-bg">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=004aad&color=fff&size=200"
+                            class="profile-avatar" alt="User">
+                    </div>
+                    <div class="pt-3 px-2">
+                        <h4 class="fw-bold mb-1">Sarah Johnson</h4>
+                        <p class="text-muted mb-4">Senior Sales Agent • ID: EA-001</p>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted">First Name</label>
+                                <input type="text" class="form-control" value="Sarah" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted">Last Name</label>
+                                <input type="text" class="form-control" value="Johnson" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted">Email Address</label>
+                                <input type="email" class="form-control" value="sarah.j@ebonyiair.gov.ng" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted">Phone Number</label>
+                                <input type="text" class="form-control" value="+234 801 234 5678" readonly>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <div class="alert alert-info border-0 bg-info-soft d-flex align-items-center">
+                                    <i class="fas fa-info-circle me-3"></i>
+                                    <small>To update your personal details, please contact the IT Helpdesk or your
+                                        department supervisor.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="col-lg-5">
+                <div class="profile-card">
+                    <h5 class="fw-bold mb-4"><i class="fas fa-lock me-2 text-primary"></i> Security Settings</h5>
+
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">Current Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i
+                                        class="fas fa-key text-muted"></i></span>
+                                <input type="password" class="form-control border-start-0 border-end-0 password-field"
+                                    id="currentPass" placeholder="••••••••">
+                                <span class="input-group-text bg-light border-start-0 password-toggle"
+                                    onclick="togglePassword('currentPass', this)">
+                                    <i class="far fa-eye"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">New Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i
+                                        class="fas fa-lock text-muted"></i></span>
+                                <input type="password" class="form-control border-start-0 border-end-0 password-field"
+                                    id="newPass" placeholder="••••••••">
+                                <span class="input-group-text bg-light border-start-0 password-toggle"
+                                    onclick="togglePassword('newPass', this)">
+                                    <i class="far fa-eye"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted">Confirm New Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i
+                                        class="fas fa-check-circle text-muted"></i></span>
+                                <input type="password" class="form-control border-start-0 border-end-0 password-field"
+                                    id="confirmPass" placeholder="••••••••">
+                                <span class="input-group-text bg-light border-start-0 password-toggle"
+                                    onclick="togglePassword('confirmPass', this)">
+                                    <i class="far fa-eye"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="button" class="btn btn-primary py-2" onclick="savePassword()">
+                                Update Password
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4 text-muted opacity-25">
+
+                    <div class="text-center">
+                        <small class="text-muted d-block mb-2">Last login: Today, 08:30 AM</small>
+                        <small class="text-muted">IP Address: 192.168.1.45</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="passwordModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-24 border-0">
+                <div class="modal-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-shield-alt text-success fa-4x"></i>
+                    </div>
+                    <h3 class="fw-bold">Password Updated!</h3>
+                    <p class="text-muted">Your security credentials have been successfully updated. Please use your new
+                        password for future logins.</p>
+                    <button type="button" class="btn btn-primary w-100 py-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Custom Offcanvas Sidebar Logic
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+
+        function openSidebar() {
+            sidebar.classList.add('show');
+            backdrop.classList.add('show');
+        }
+
+        function wCloseSidebar() {
+            sidebar.classList.remove('show');
+            backdrop.classList.remove('show');
+        }
+
+        if (sidebarToggle) sidebarToggle.addEventListener('click', openSidebar);
+        if (closeSidebar) closeSidebar.addEventListener('click', wCloseSidebar);
+        if (backdrop) backdrop.addEventListener('click', wCloseSidebar);
+
+        // Password Toggle Logic
+        function togglePassword(fieldId, iconContainer) {
+            const input = document.getElementById(fieldId);
+            const icon = iconContainer.querySelector('i');
+
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = "password";
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function savePassword() {
+            const current = document.getElementById('currentPass').value;
+            const newP = document.getElementById('newPass').value;
+            const confirmP = document.getElementById('confirmPass').value;
+
+            if (current && newP && confirmP) {
+                if (newP !== confirmP) {
+                    alert('New passwords do not match!');
+                    return;
+                }
+                const modal = new bootstrap.Modal(document.getElementById('passwordModal'));
+                modal.show();
+                // Reset fields
+                document.getElementById('currentPass').value = '';
+                document.getElementById('newPass').value = '';
+                document.getElementById('confirmPass').value = '';
+            } else {
+                alert('Please fill in all password fields.');
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics & Reports | EbonyiAir Control Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --sidebar-width: 280px;
+        }
+
+        body {
+            background-color: #f0f4f8;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #001d44;
+            color: white;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            padding: 0 25px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 700;
+        }
+
+        .nav-item {
+            padding: 2px 15px;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link-custom:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .nav-link-custom.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            transition: var(--transition-smooth);
+        }
+
+        .top-nav {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            border: none;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h4 class="mb-0 fw-bold"><i class="fas fa-plane-up me-2 text-accent-green"></i> EbonyiAir</h4>
+            <small class="text-white-50">Control Center • Super Admin</small>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item">
+                <a href="dashboard.html" class="nav-link-custom">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+            </div>
+
+            <div class="nav-section">Operations</div>
+            <div class="nav-item">
+                <a href="flights.html" class="nav-link-custom">
+                    <i class="fas fa-plane"></i> Flight Manager
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="routes.html" class="nav-link-custom">
+                    <i class="fas fa-map-location-dot"></i> Route Manager
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="bookings.html" class="nav-link-custom">
+                    <i class="fas fa-ticket"></i> Master Bookings
+                </a>
+            </div>
+
+            <div class="nav-section">People & Users</div>
+            <div class="nav-item">
+                <a href="agents.html" class="nav-link-custom">
+                    <i class="fas fa-users-gear"></i> Agent Manager
+                </a>
+            </div>
+
+            <div class="nav-section">Finance & Reports</div>
+            <div class="nav-item">
+                <a href="revenue.html" class="nav-link-custom">
+                    <i class="fas fa-coins"></i> Revenue Reports
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="logs.html" class="nav-link-custom">
+                    <i class="fas fa-history"></i> Audit Logs
+                </a>
+            </div>
+
+            <div class="nav-section">System</div>
+            <div class="nav-item">
+                <a href="notifications.html" class="nav-link-custom">
+                    <i class="fas fa-bullhorn"></i> Communications
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="profile.html" class="nav-link-custom">
+                    <i class="fas fa-user-shield"></i> My Profile
+                </a>
+            </div>
+        </div>
+        <div class="p-3 border-top border-white-5 footer-profile mt-auto">
+            <a href="login.html" class="nav-link-custom text-danger">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-nav">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-light d-lg-none me-3" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h4 class="mb-0 fw-bold">Deep Analytics</h4>
+            </div>
+            <select class="form-select w-auto border-0 bg-light fw-bold">
+                <option>This Month</option>
+                <option>Last Quarter</option>
+                <option>Year to Date</option>
+            </select>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="chart-card">
+                    <h5 class="fw-bold mb-4">Monthly Revenue Growth</h5>
+                    <canvas id="monthlyGrowthChart" height="300"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="chart-card">
+                    <h5 class="fw-bold mb-4">Booking Channel Distribution</h5>
+                    <canvas id="channelChart" height="250"></canvas>
+                    <div class="mt-4 text-center">
+                        <small class="text-muted">Most passengers book via <span class="text-primary fw-bold">Sales
+                                Agents</span>.</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="chart-card">
+                    <h5 class="fw-bold mb-4">Seat Occupancy Heatmap (Weekly)</h5>
+                    <div class="table-responsive">
+                        <!-- Simplified heatmap using a table for now -->
+                        <table class="table table-bordered text-center small">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Morning (8AM - 12PM)</th>
+                                    <th>Afternoon (12PM - 4PM)</th>
+                                    <th>Evening (4PM - 8PM)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">Monday</td>
+                                    <td class="bg-success text-white">High (92%)</td>
+                                    <td class="bg-warning text-dark">Medium (65%)</td>
+                                    <td class="bg-danger text-white">Low (40%)</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Friday</td>
+                                    <td class="bg-success text-white">High (95%)</td>
+                                    <td class="bg-success text-white">High (88%)</td>
+                                    <td class="bg-success text-white">High (90%)</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Sunday</td>
+                                    <td class="bg-danger text-white">Low (35%)</td>
+                                    <td class="bg-success text-white">High (98%)</td>
+                                    <td class="bg-warning text-dark">Medium (71%)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        const toggleBtn = document.getElementById('sidebarToggle');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            backdrop.classList.toggle('active');
+        });
+
+        backdrop.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            backdrop.classList.remove('active');
+        });
+
+        // Growth Chart
+        new Chart(document.getElementById('monthlyGrowthChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Revenue (₦)',
+                    data: [1200000, 1900000, 3000000, 5000000, 4500000, 6000000],
+                    borderColor: '#004aad',
+                    tension: 0.4,
+                    fill: 'start',
+                    backgroundColor: 'rgba(0, 74, 173, 0.05)'
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+
+        // Channel Chart
+        new Chart(document.getElementById('channelChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Agent Counters', 'Website', 'Mobile App'],
+                datasets: [{
+                    data: [65, 25, 10],
+                    backgroundColor: ['#004aad', '#00c6ff', '#008a45']
+                }]
+            },
+            options: { cutout: '70%', responsive: true }
+        });
+    </script>
+</body>
+
+</html>

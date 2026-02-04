@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Manager | EbonyiAir Control Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- DataTables CSS for Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h4 class="mb-0 fw-bold"><i class="fas fa-plane-up me-2 text-accent-green"></i> EbonyiAir</h4>
+            <small class="text-white-50">Control Center • Super Admin</small>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item">
+                <a href="dashboard.html" class="nav-link-custom">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+            </div>
+
+            <div class="nav-section">Operations</div>
+            <div class="nav-item">
+                <a href="flights.html" class="nav-link-custom">
+                    <i class="fas fa-plane"></i> Flight Manager
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="routes.html" class="nav-link-custom">
+                    <i class="fas fa-map-location-dot"></i> Route Manager
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="bookings.html" class="nav-link-custom">
+                    <i class="fas fa-ticket"></i> Master Bookings
+                </a>
+            </div>
+
+            <div class="nav-section">People & Users</div>
+            <div class="nav-item">
+                <a href="agents.html" class="nav-link-custom active">
+                    <i class="fas fa-users-gear"></i> Agent Manager
+                </a>
+            </div>
+
+            <div class="nav-section">Finance & Reports</div>
+            <div class="nav-item">
+                <a href="revenue.html" class="nav-link-custom">
+                    <i class="fas fa-coins"></i> Revenue Reports
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="logs.html" class="nav-link-custom">
+                    <i class="fas fa-history"></i> Audit Logs
+                </a>
+            </div>
+
+            <div class="nav-section">System</div>
+            <div class="nav-item">
+                <a href="notifications.html" class="nav-link-custom">
+                    <i class="fas fa-bullhorn"></i> Communications
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="profile.html" class="nav-link-custom">
+                    <i class="fas fa-user-shield"></i> My Profile
+                </a>
+            </div>
+        </div>
+        <div class="p-3 border-top border-white-5 footer-profile mt-auto">
+            <a href="login.html" class="nav-link-custom text-danger">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-nav">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-light d-lg-none me-3" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h4 class="mb-0 fw-bold">Sales Agent Management</h4>
+            </div>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAgentModal">
+                <i class="fas fa-user-plus me-2"></i> New Agent
+            </button>
+        </div>
+
+        <!-- DataTable Container -->
+        <div class="card border-0 rounded-24 shadow-sm p-4">
+            <div class="table-responsive">
+                <table id="agentsTable" class="table table-hover align-middle w-100 table-nowrap">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Agent Name</th>
+                            <th>Agent ID</th>
+                            <th>Assigned Station</th>
+                            <th>Status</th>
+                            <th>Last Active</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=random"
+                                        class="rounded-circle me-3" width="35">
+                                    <div>
+                                        <div class="fw-bold">Sarah Johnson</div>
+                                        <small class="text-muted">sarah.j@ebonyiair.gov.ng</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="fw-bold text-muted">A-001</td>
+                            <td>Abakaliki Airport (ABB)</td>
+                            <td><span class="badge bg-success-subtle text-success rounded-pill px-3">Active</span></td>
+                            <td><small class="text-muted">Just now</small></td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <button class="btn btn-light btn-sm rounded-circle" type="button"
+                                        data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+                                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                                data-bs-target="#editAgentModal"><i
+                                                    class="fas fa-edit me-2 text-primary"></i> Edit Details</a></li>
+                                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                                data-bs-target="#blockAgentModal"><i
+                                                    class="fas fa-ban me-2 text-warning"></i> Block Access</a></li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal"
+                                                data-bs-target="#deleteAgentModal"><i class="fas fa-trash me-2"></i>
+                                                Delete Agent</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://ui-avatars.com/api/?name=Emeka+Okafor&background=random"
+                                        class="rounded-circle me-3" width="35">
+                                    <div>
+                                        <div class="fw-bold">Emeka Okafor</div>
+                                        <small class="text-muted">emeka.o@ebonyiair.gov.ng</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="fw-bold text-muted">A-002</td>
+                            <td>Lagos Sales Desk (LOS)</td>
+                            <td><span class="badge bg-success-subtle text-success rounded-pill px-3">Active</span></td>
+                            <td><small class="text-muted">2 hours ago</small></td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <button class="btn btn-light btn-sm rounded-circle" type="button"
+                                        data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+                                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                                data-bs-target="#editAgentModal"><i
+                                                    class="fas fa-edit me-2 text-primary"></i> Edit Details</a></li>
+                                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                                data-bs-target="#blockAgentModal"><i
+                                                    class="fas fa-ban me-2 text-warning"></i> Block Access</a></li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal"
+                                                data-bs-target="#deleteAgentModal"><i class="fas fa-trash me-2"></i>
+                                                Delete Agent</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://ui-avatars.com/api/?name=Nneka+Uzo&background=random"
+                                        class="rounded-circle me-3" width="35">
+                                    <div>
+                                        <div class="fw-bold">Nneka Uzo</div>
+                                        <small class="text-muted">nneka.u@ebonyiair.gov.ng</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="fw-bold text-muted">A-005</td>
+                            <td>Abuja Airport (ABV)</td>
+                            <td><span class="badge bg-danger-subtle text-danger rounded-pill px-3">Suspended</span></td>
+                            <td><small class="text-muted">3 days ago</small></td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <button class="btn btn-light btn-sm rounded-circle" type="button"
+                                        data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+                                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                                data-bs-target="#editAgentModal"><i
+                                                    class="fas fa-edit me-2 text-primary"></i> Edit Details</a></li>
+                                        <li><a class="dropdown-item" href="#"><i
+                                                    class="fas fa-check-circle me-2 text-success"></i> Unblock</a></li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal"
+                                                data-bs-target="#deleteAgentModal"><i class="fas fa-trash me-2"></i>
+                                                Delete Agent</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals (Edit, Block, Delete) -->
+    <div class="modal fade" id="editAgentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content sleek-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Edit Agent Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3"><label class="form-label small fw-bold">Full Name</label><input type="text"
+                                class="form-control" value="Sarah Johnson"></div>
+                        <div class="mb-3"><label class="form-label small fw-bold">Email</label><input type="email"
+                                class="form-control" value="sarah.j@ebonyiair.gov.ng"></div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0">
+                    <button class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="blockAgentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content sleek-modal">
+                <div class="modal-body text-center p-4">
+                    <h4 class="fw-bold text-warning">Block Access?</h4>
+                    <p>Agent will be unable to login.</p>
+                    <button class="btn btn-warning text-white" data-bs-dismiss="modal">Block</button>
+                    <button class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="deleteAgentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content sleek-modal">
+                <div class="modal-body text-center p-4">
+                    <h4 class="fw-bold text-danger">Delete Agent?</h4>
+                    <p>Permanent action.</p>
+                    <button class="btn btn-danger" data-bs-dismiss="modal">Delete</button>
+                    <button class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#agentsTable').DataTable({
+                "language": { "search": "_INPUT_", "searchPlaceholder": "Search agents..." },
+                "pageLength": 10
+            });
+        });
+
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        const toggleBtn = document.getElementById('sidebarToggle');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            backdrop.classList.toggle('active');
+        });
+        backdrop.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            backdrop.classList.remove('active');
+        });
+    </script>
+</body>
+
+</html>
